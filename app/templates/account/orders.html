@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}سفارش‌های من | پایافن تکنوتریا{% endblock %}
+{% block content %}
+<section class="section-pad">
+  <div class="container account-grid">
+    <aside class="account-sidebar">
+      <a href="/account">نمای کلی</a>
+      <a class="active" href="/account/orders">سفارش‌های من</a>
+      <a href="/cart">سبد خرید</a>
+      <a href="/shop">فروشگاه</a>
+      {% if current_user.is_admin %}<a href="/admin">پنل مدیریت</a>{% endif %}
+      <form method="post" action="/auth/logout"><button type="submit">خروج از حساب</button></form>
+    </aside>
+    <div class="account-content">
+      <div class="account-card">
+        <div class="account-card__head"><div><span class="section-kicker">پیگیری خرید</span><h1>سفارش‌های من</h1></div><a class="btn btn-ghost" href="/shop">خرید جدید</a></div>
+        {% if orders %}
+        <div class="responsive-table account-orders-table">
+          <table>
+            <thead><tr><th>شماره سفارش</th><th>تاریخ</th><th>وضعیت</th><th>پرداخت</th><th>مبلغ</th><th></th></tr></thead>
+            <tbody>
+              {% for order in orders %}
+              <tr>
+                <td data-label="شماره"><strong>{{ order.order_number }}</strong></td>
+                <td data-label="تاریخ">{{ order.created_at.strftime('%Y/%m/%d') if order.created_at else '-' }}</td>
+                <td data-label="وضعیت"><span class="order-status {{ order.status }}">{{ order.status }}</span></td>
+                <td data-label="پرداخت">{{ order.payment_status }}</td>
+                <td data-label="مبلغ"><b>{{ "{:,.0f}".format(order.total) }} تومان</b></td>
+                <td><a class="table-link" href="/account/orders/{{ order.id }}">جزئیات</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state">هنوز سفارشی برای این حساب ثبت نشده است.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

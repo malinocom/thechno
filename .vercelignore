@@ -1,0 +1,10 @@
+venv
+.venv
+.env
+.env.docker
+__pycache__
+*.pyc
+.git
+legacy
+Dockerfile
+docker-compose.yml

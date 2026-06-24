@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}جزئیات سفارش {{ order.order_number }} | پایافن تکنوتریا{% endblock %}
+{% block content %}
+<section class="section-pad">
+  <div class="container account-grid">
+    <aside class="account-sidebar">
+      <a href="/account">نمای کلی</a>
+      <a class="active" href="/account/orders">سفارش‌های من</a>
+      <a href="/cart">سبد خرید</a>
+      <a href="/shop">فروشگاه</a>
+      {% if current_user.is_admin %}<a href="/admin">پنل مدیریت</a>{% endif %}
+      <form method="post" action="/auth/logout"><button type="submit">خروج از حساب</button></form>
+    </aside>
+    <div class="account-content">
+      <div class="account-card">
+        <div class="account-card__head"><div><span class="section-kicker">جزئیات سفارش</span><h1>{{ order.order_number }}</h1></div><a class="btn btn-ghost" href="/account/orders">بازگشت</a></div>
+        <div class="order-detail-grid">
+          <div><span>نام گیرنده</span><strong>{{ order.full_name }}</strong></div>
+          <div><span>شماره تماس</span><strong>{{ order.phone }}</strong></div>
+          <div><span>وضعیت</span><strong class="order-status {{ order.status }}">{{ order.status }}</strong></div>
+          <div><span>پرداخت</span><strong>{{ order.payment_status }}</strong></div>
+          <div class="wide"><span>آدرس</span><strong>{{ order.address }}</strong></div>
+          {% if order.notes %}<div class="wide"><span>توضیحات</span><strong>{{ order.notes }}</strong></div>{% endif %}
+        </div>
+        <div class="responsive-table account-orders-table">
+          <table>
+            <thead><tr><th>محصول</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th></tr></thead>
+            <tbody>
+              {% for item in order.items %}
+              <tr>
+                <td data-label="محصول">{{ item.product_name }}</td>
+                <td data-label="تعداد">{{ item.quantity }}</td>
+                <td data-label="قیمت واحد">{{ "{:,.0f}".format(item.unit_price) }} تومان</td>
+                <td data-label="جمع"><b>{{ "{:,.0f}".format(item.total_price) }} تومان</b></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="order-total-box"><span>مبلغ نهایی</span><strong>{{ "{:,.0f}".format(order.total) }} تومان</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

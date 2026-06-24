@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>{% block title %}پایافن تکنوتریا{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="backdrop-gradient"></div>
+<div class="top-strip">
+  <div class="container top-strip__inner">
+    <div class="top-strip__links">
+      <a href="tel:04434266122">044-3426-6122</a>
+      <a href="mailto:info@technoteria.ir">info@technoteria.ir</a>
+      <span>شنبه تا پنج‌شنبه | ۸ تا ۱۷</span>
+    </div>
+    <div class="top-strip__links top-strip__links--secondary">
+      <a href="/#company">درباره شرکت</a>
+      <a href="/#team">اعضای شرکت</a>
+      <a href="/#collaboration">همکاری با ما</a>
+      {% if current_user %}
+        <a href="/account">پنل من</a>
+        {% if current_user.is_admin %}<a href="/admin">پنل مدیریت</a>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+<header class="site-header" data-header>
+  <div class="container header-shell">
+    <a href="/" class="site-logo" aria-label="صفحه اصلی">
+      <img class="brand-logo-img" src="/static/images/logo.svg" alt="لوگو شرکت">
+    </a>
+
+    <form class="header-search" action="/shop" method="get">
+      <span class="header-search__icon">⌕</span>
+      <input data-search name="q" type="text" value="{{ q|default('') }}" placeholder="جستجوی محصول، برند یا کد فنی...">
+      <button type="submit">جستجو</button>
+    </form>
+
+    <div class="header-actions">
+      {% if current_user %}
+        <details class="user-menu">
+          <summary class="user-menu__summary">
+            <span class="user-menu__avatar">{{ current_user.full_name[:1] }}</span>
+            <span class="user-menu__name">{{ current_user.full_name }}</span>
+            <b>⌄</b>
+          </summary>
+          <div class="user-menu__dropdown">
+            <a href="/account"><strong>پنل کاربری</strong><small>مشخصات، سفارش‌ها و پیگیری‌ها</small></a>
+            <a href="/account/orders"><strong>سفارش‌های من</strong><small>مشاهده وضعیت و جزئیات خرید</small></a>
+            <a href="/cart"><strong>سبد خرید</strong><small>{{ cart_count|default(0) }} کالا در سبد</small></a>
+            {% if current_user.is_admin %}<a href="/admin"><strong>پنل مدیریت</strong><small>مدیریت سایت و فروشگاه</small></a>{% endif %}
+            <form method="post" action="/auth/logout"><button type="submit">خروج از حساب</button></form>
+          </div>
+        </details>
+      {% else %}
+        <a class="btn btn-ghost" href="/login">ورود</a>
+        <a class="btn btn-primary" href="/register">ثبت‌نام</a>
+      {% endif %}
+      <a href="/cart" class="cart-btn" aria-label="سبد خرید"><span>🛒</span><b>{{ cart_count|default(0) }}</b></a>
+      <button class="menu-toggle" type="button" aria-label="باز کردن منو" data-menu-toggle>☰</button>
+    </div>
+  </div>
+
+  <nav class="site-nav" data-site-nav>
+    <div class="container nav-inner">
+      <a href="/" class="nav-link {% if request.url.path == '/' %}active{% endif %}">خانه</a>
+      <a href="/shop" class="nav-link {% if request.url.path.startswith('/shop') or request.url.path.startswith('/product') %}active{% endif %}">فروشگاه</a>
+      <a href="/#services" class="nav-link">خدمات</a>
+      <a href="/#portfolio" class="nav-link">پروژه‌ها</a>
+      <a href="/#team" class="nav-link">اعضای شرکت</a>
+      <a href="/#collaboration" class="nav-link nav-cta">همکاری با ما</a>
+      <a href="/#contact" class="nav-link">تماس</a>
+      {% if current_user %}
+        <a href="/account" class="nav-link {% if request.url.path.startswith('/account') %}active{% endif %}">پنل کاربری</a>
+        {% if current_user.is_admin %}<a href="/admin" class="nav-link nav-admin-link">پنل مدیریت</a>{% endif %}
+      {% else %}
+        <a href="/login" class="nav-link nav-login">ورود</a>
+        <a href="/register" class="nav-link nav-register">ثبت‌نام</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/static/images/logo.svg" alt="لوگو شرکت">
+      <p>تأمین تجهیزات صنعتی، ارائه خدمات فنی و پشتیبانی پروژه‌های برق، اتوماسیون و ابزار دقیق برای سازمان‌ها و صنایع.</p>
+      <div class="social-row"><span>Instagram</span><span>LinkedIn</span><span>WhatsApp</span></div>
+    </div>
+    <div>
+      <h3>شرکت</h3>
+      <a href="/#company">درباره ما</a><a href="/#team">اعضای شرکت</a><a href="/#portfolio">پروژه‌ها</a><a href="/#collaboration">همکاری با ما</a>
+    </div>
+    <div>
+      <h3>حساب کاربری</h3>
+      {% if current_user %}<a href="/account">پنل کاربری</a><a href="/account/orders">سفارش‌ها</a><a href="/cart">سبد خرید</a>{% if current_user.is_admin %}<a href="/admin">مدیریت</a>{% endif %}{% else %}<a href="/login">ورود</a><a href="/register">ثبت‌نام</a><a href="/shop">فروشگاه</a>{% endif %}
+    </div>
+    <div class="footer-contact">
+      <h3>ارتباط با ما</h3>
+      <p>تلفن: 044-3426-6122</p><p>ایمیل: info@technoteria.ir</p><p>ساعات پاسخ‌گویی: شنبه تا پنج‌شنبه، ۸ تا ۱۷</p>
+    </div>
+  </div>
+  <div class="container copyright">© ۲۰۲۶ پایافن تکنوتریا — تمام حقوق محفوظ است.</div>
+</footer>
+<script src="/static/js/main.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

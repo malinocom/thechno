@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}فروشگاه | پایافن تکنوتریا{% endblock %}
+{% block content %}
+<section class="shop-hero">
+  <div class="container hero-layout">
+    <div class="hero-copy"><div class="eyebrow"><span></span> فروشگاه تجهیزات صنعتی</div><h1>انتخاب سریع تجهیزات برق، کنترل و اتوماسیون</h1><p>{{ total }} محصول بر اساس فیلترهای انتخاب‌شده در دسترس است.</p></div>
+    <form class="collaboration-form unified-card" action="/shop" method="get"><input class="form-control" name="q" value="{{ q }}" placeholder="جستجوی محصول، برند یا SKU"><button class="btn btn-accent btn-full">جستجو در فروشگاه</button></form>
+  </div>
+</section>
+<section class="modern-section compact">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">خانه</a><span>/</span><strong>فروشگاه</strong></div>
+    {% if flash_products %}<div class="unified-card" style="padding:22px;margin-bottom:24px"><div class="section-title-row"><div><span class="section-kicker">فروش ویژه</span><h2>پیشنهادهای محدود</h2></div></div><div class="products-row">{% for product in flash_products %}{% include "partials/product_card.html" %}{% endfor %}</div></div>{% endif %}
+    <div class="shop-layout">
+      <aside class="shop-sidebar">
+        <div class="filter-card unified-card"><h3>فیلتر محصولات</h3><form action="/shop" method="get"><label>جستجو<input class="form-control" name="q" value="{{ q }}" placeholder="نام محصول"></label><label>دسته‌بندی<select class="form-control" name="category"><option value="">همه دسته‌ها</option>{% for cat in categories %}<option value="{{ cat.slug }}" {% if active_category==cat.slug %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}</select></label><label>برند<select class="form-control" name="brand"><option value="">همه برندها</option>{% for br in brands %}<option value="{{ br.slug }}" {% if active_brand==br.slug %}selected{% endif %}>{{ br.name }}</option>{% endfor %}</select></label><label>مرتب‌سازی<select class="form-control" name="sort"><option value="newest" {% if sort=='newest' %}selected{% endif %}>جدیدترین</option><option value="popular" {% if sort=='popular' %}selected{% endif %}>محبوب‌ترین</option><option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>ارزان‌ترین</option><option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>گران‌ترین</option></select></label><button class="btn btn-primary btn-full" type="submit">اعمال فیلتر</button></form></div>
+        <div class="filter-card unified-card"><h3>دسته‌های پرکاربرد</h3><div class="filter-list">{% for cat in categories[:8] %}<a class="{% if active_category==cat.slug %}active{% endif %}" href="/shop?category={{ cat.slug }}"><span>{{ cat.name }}</span><b>{{ cat.icon or '📦' }}</b></a>{% endfor %}</div></div>
+      </aside>
+      <section class="shop-results">
+        <div class="sort-bar unified-card"><div><strong>{{ total }}</strong><span> محصول</span></div><div class="sort-options"><a class="{% if sort=='newest' %}active{% endif %}" href="/shop?q={{ q }}&category={{ active_category or '' }}&brand={{ active_brand or '' }}&sort=newest">جدیدترین</a><a class="{% if sort=='popular' %}active{% endif %}" href="/shop?q={{ q }}&category={{ active_category or '' }}&brand={{ active_brand or '' }}&sort=popular">محبوب‌ترین</a><a class="{% if sort=='price_asc' %}active{% endif %}" href="/shop?q={{ q }}&category={{ active_category or '' }}&brand={{ active_brand or '' }}&sort=price_asc">ارزان‌ترین</a></div></div>
+        <div class="products-row">{% for product in products %}{% include "partials/product_card.html" %}{% else %}<div class="empty-state">محصولی با این فیلتر پیدا نشد.</div>{% endfor %}</div>
+        <div class="pagination">{% if page > 1 %}<a href="/shop?q={{ q }}&category={{ active_category or '' }}&brand={{ active_brand or '' }}&sort={{ sort }}&page={{ page-1 }}">قبلی</a>{% endif %}{% for p in range(1, pages + 1) %}<a class="{% if p==page %}active{% endif %}" href="/shop?q={{ q }}&category={{ active_category or '' }}&brand={{ active_brand or '' }}&sort={{ sort }}&page={{ p }}">{{ p }}</a>{% endfor %}{% if page < pages %}<a href="/shop?q={{ q }}&category={{ active_category or '' }}&brand={{ active_brand or '' }}&sort={{ sort }}&page={{ page+1 }}">بعدی</a>{% endif %}</div>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

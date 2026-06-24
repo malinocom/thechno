@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}سبد خرید | تکنوشاپ{% endblock %}
+{% block content %}
+<section class="modern-section cart-section">
+  <div class="container">
+    <div class="section-title-row"><div><span class="section-kicker">سبد خرید</span><h2>تکمیل خرید</h2></div><a class="link-more" href="/shop">ادامه خرید ←</a></div>
+    {% if request.query_params.get('ordered') %}<div class="alert alert-success">سفارش شما با شماره {{ request.query_params.get('ordered') }} ثبت شد.</div>{% endif %}
+    {% if request.query_params.get('error') == 'stock' %}<div class="alert alert-danger">موجودی کافی نیست. حداکثر تعداد قابل سفارش: {{ request.query_params.get('available') }} عدد.</div>{% elif request.query_params.get('error') == 'out_of_stock' %}<div class="alert alert-danger">یکی از کالاهای سبد خرید ناموجود شده است.</div>{% elif request.query_params.get('error') == 'empty' %}<div class="alert alert-danger">سبد خرید شما خالی است.</div>{% endif %}
+    {% if items %}
+      <div class="cart-layout">
+        <div class="cart-items unified-card">
+          {% for item in items %}
+            <div class="cart-line">
+              <div class="cart-line__img">{% if item.product.image_url and item.product.image_url.startswith('emoji:') %}{{ item.product.image_url[6:] }}{% elif item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">{% else %}📦{% endif %}</div>
+              <div class="cart-line__info"><h3>{{ item.product.name }}</h3><span>{{ item.product.final_price|money }}</span><small class="cart-stock-note">موجودی انبار: {{ item.product.stock }} عدد</small></div>
+              <form method="post" action="/cart/update/{{ item.id }}" class="qty-form"><input class="form-control" type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}"><button class="btn btn-outline">ثبت</button></form>
+              <strong class="cart-line__total">{{ (item.product.final_price * item.quantity)|money }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+        <aside class="checkout-box unified-card">
+          <h3>خلاصه سفارش</h3>
+          <div class="summary-row"><span>مجموع کالاها</span><strong>{{ subtotal|money }}</strong></div>
+          <div class="summary-row"><span>ارسال</span><strong>پس‌کرایه / توافقی</strong></div>
+          <form method="post" action="/checkout" class="checkout-form"><input class="form-control" name="full_name" value="{{ current_user.full_name }}" required><input class="form-control" name="phone" value="{{ current_user.phone or '' }}" placeholder="شماره تماس" required><textarea class="form-control" name="address" rows="3" placeholder="آدرس کامل" required></textarea><textarea class="form-control" name="notes" rows="2" placeholder="توضیحات سفارش"></textarea><button class="btn btn-primary">ثبت سفارش</button></form>
+        </aside>
+      </div>
+    {% else %}<div class="empty-state">سبد خرید شما خالی است.</div>{% endif %}
+  </div>
+</section>
+{% endblock %}

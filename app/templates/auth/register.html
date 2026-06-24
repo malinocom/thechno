@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+<section class="auth-page modern-section">
+  <form class="auth-card unified-card" method="post" action="/auth/register">
+    <span class="section-kicker">ثبت‌نام</span><h1>ساخت حساب جدید</h1><p>با ثبت‌نام، خرید و پیگیری سفارش‌ها برای شما فعال می‌شود.</p>
+    {% if request.query_params.get('error') %}<div class="alert alert-danger">این ایمیل قبلاً ثبت شده است.</div>{% endif %}
+    <input class="form-control" name="full_name" placeholder="نام و نام خانوادگی" required>
+    <input class="form-control" name="email" type="email" placeholder="ایمیل" required>
+    <input class="form-control" name="phone" placeholder="شماره تماس">
+    <input class="form-control" name="password" type="password" minlength="8" placeholder="رمز عبور حداقل ۸ کاراکتر" required>
+    <button class="btn btn-primary btn-full">ثبت‌نام</button>
+    <a class="auth-link" href="/login">قبلاً ثبت‌نام کرده‌اید؟ ورود</a>
+  </form>
+</section>
+{% endblock %}

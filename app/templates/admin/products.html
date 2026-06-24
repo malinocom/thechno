@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block title %}محصولات{% endblock %}
+{% block heading %}مدیریت محصولات{% endblock %}
+{% block content %}
+<section class="admin-card">
+  <div class="card-head"><div><span class="admin-kicker">کاتالوگ فروشگاه</span><h2>محصولات</h2></div><a class="admin-btn" href="/admin/products/new">➕ افزودن محصول</a></div>
+  <div class="table-wrap"><table class="admin-table product-table"><thead><tr><th>محصول</th><th>دسته</th><th>برند</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
+  {% for item in items %}
+    <tr><td><div class="product-cell"><div class="thumb">{% if item.image_url and item.image_url.startswith('emoji:') %}{{ item.image_url[6:] }}{% elif item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.name }}">{% else %}📦{% endif %}</div><div><strong>{{ item.name }}</strong><span>{{ item.sku or item.slug }}</span></div></div></td><td>{{ item.category.name if item.category else '-' }}</td><td>{{ item.brand.name if item.brand else '-' }}</td><td><b>{{ item.price }}</b></td><td><span class="stock-pill {{ 'low' if item.stock < 5 else 'ok' }}">{{ item.stock }}</span></td><td><span class="status {{ 'ok' if item.is_active else 'no' }}">{{ 'فعال' if item.is_active else 'غیرفعال' }}</span></td><td><div class="admin-actions"><a class="admin-btn secondary" href="/admin/products/{{ item.id }}/edit">ویرایش</a><form data-confirm="محصول حذف شود؟" method="post" action="/admin/products/{{ item.id }}/delete"><button class="admin-btn danger">حذف</button></form></div></td></tr>
+  {% else %}<tr><td colspan="7">محصولی ثبت نشده است.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

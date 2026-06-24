@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | تکنوشاپ{% endblock %}
+{% block content %}
+<section class="modern-section product-detail-section">
+  <div class="container">
+    <div class="breadcrumb modern"><a href="/">خانه</a><span>/</span><a href="/shop">فروشگاه</a><span>/</span><strong>{{ product.name }}</strong></div>
+    {% if request.query_params.get('error') == 'stock' %}<div class='alert alert-danger'>تعداد انتخاب‌شده بیشتر از موجودی انبار است. موجودی قابل سفارش: {{ request.query_params.get('available') }} عدد.</div>{% elif request.query_params.get('error') == 'out_of_stock' %}<div class='alert alert-danger'>این محصول فعلاً موجود نیست.</div>{% endif %}
+    <div class="product-detail-grid unified-card">
+      <div class="product-detail-media">
+        {% if product.image_url and product.image_url.startswith('emoji:') %}<span class="emoji-img">{{ product.image_url[6:] }}</span>{% elif product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<span class="emoji-img">📦</span>{% endif %}
+      </div>
+      <div class="product-detail-info">
+        <div class="product-meta"><span>{{ product.category.name if product.category else 'محصول' }}</span><span>{{ product.brand.name if product.brand else '-' }}</span></div>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.short_description or 'توضیح کوتاه برای این محصول ثبت نشده است.' }}</p>
+        <div class="detail-price"><strong>{{ product.final_price|money }}</strong>{% if product.old_price %}<small>{{ product.old_price|money }}</small>{% endif %}</div>
+        <div class="detail-badges"><span class="stock-badge {{ 'in' if product.stock > 0 else 'out' }}">{{ 'موجود در انبار' if product.stock > 0 else 'ناموجود' }}</span><span class="badge-soft">موجودی: {{ product.stock }}</span>{% if product.discount_percent %}<span class="flag danger">{{ product.discount_percent }}٪ تخفیف</span>{% endif %}</div>
+        <form method="post" action="/cart/add/{{ product.id }}" class="detail-add-form"><input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"><input type="hidden" name="next_url" value="/product/{{ product.slug }}"><button class="btn btn-primary" {% if product.stock <= 0 %}disabled{% endif %}>افزودن به سبد</button></form>
+        <div class="detail-description"><h3>توضیحات</h3><p>{{ product.description or 'توضیحاتی ثبت نشده است.' }}</p>{% if product.specs %}<h3>مشخصات فنی</h3><div class="spec-list">{% for k,v in product.specs.items() %}<div><span>{{ k }}</span><strong>{{ v }}</strong></div>{% endfor %}</div>{% endif %}</div>
+      </div>
+    </div>
+    {% if related %}<div class="section-title-row related-title"><div><span class="section-kicker">محصولات مرتبط</span><h2>پیشنهادهای مشابه</h2></div></div><div class="products-row">{% for product in related %}{% include "partials/product_card.html" %}{% endfor %}</div>{% endif %}
+  </div>
+</section>
+{% endblock %}

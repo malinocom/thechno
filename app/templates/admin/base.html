@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>{% block title %}پنل مدیریت{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+  <aside class="admin-sidebar" data-admin-sidebar>
+    <div class="admin-brand"><img src="/static/images/logo.svg" alt="لوگو"><div><strong>مدیریت تکنوتریا</strong><span>پنل مدیریت فروشگاه و شرکت</span></div></div>
+    <nav class="admin-nav">
+      <a class="{% if request.url.path == '/admin' %}active{% endif %}" href="/admin"><span>📊</span> داشبورد</a>
+      <a class="{% if request.url.path.startswith('/admin/products') %}active{% endif %}" href="/admin/products"><span>📦</span> محصولات</a>
+      <div class="nav-label">محتوا و شرکت</div>
+      <a class="{% if request.url.path.startswith('/admin/catalog/categories') %}active{% endif %}" href="/admin/catalog/categories"><span>🗂️</span> دسته‌بندی‌ها</a>
+      <a class="{% if request.url.path.startswith('/admin/catalog/brands') %}active{% endif %}" href="/admin/catalog/brands"><span>🏷️</span> برندها</a>
+      <a class="{% if request.url.path.startswith('/admin/catalog/services') %}active{% endif %}" href="/admin/catalog/services"><span>⚙️</span> خدمات</a>
+      <a class="{% if request.url.path.startswith('/admin/catalog/portfolios') %}active{% endif %}" href="/admin/catalog/portfolios"><span>📁</span> پروژه‌ها</a>
+      <a class="{% if request.url.path.startswith('/admin/members') %}active{% endif %}" href="/admin/members"><span>👨‍💼</span> اعضای شرکت</a>
+      <a class="{% if request.url.path.startswith('/admin/catalog/banners') %}active{% endif %}" href="/admin/catalog/banners"><span>🖼️</span> بنرها</a>
+      <a class="{% if request.url.path.startswith('/admin/catalog/posts') %}active{% endif %}" href="/admin/catalog/posts"><span>📰</span> مقالات</a>
+      <div class="nav-label">عملیات</div>
+      <a class="{% if request.url.path.startswith('/admin/users') %}active{% endif %}" href="/admin/users"><span>👥</span> کاربران</a>
+      <a class="{% if request.url.path.startswith('/admin/orders') %}active{% endif %}" href="/admin/orders"><span>🧾</span> سفارش‌ها</a>
+      <a class="{% if request.url.path.startswith('/admin/collaborations') %}active{% endif %}" href="/admin/collaborations"><span>🤝</span> همکاری‌ها {% if new_collabs %}<b class="nav-badge">{{ new_collabs }}</b>{% endif %}</a>
+      <a class="{% if request.url.path.startswith('/admin/messages') %}active{% endif %}" href="/admin/messages"><span>✉️</span> پیام‌ها {% if unread_messages %}<b class="nav-badge">{{ unread_messages }}</b>{% endif %}</a>
+    </nav>
+    <div class="sidebar-footer"><a class="admin-btn ghost" href="/" target="_blank">مشاهده سایت</a><a class="admin-btn ghost" href="/account">پنل کاربر</a><form method="post" action="/auth/logout"><button class="admin-btn danger-soft" type="submit">خروج</button></form></div>
+  </aside>
+  <div class="sidebar-backdrop" data-admin-backdrop></div>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <button class="admin-menu" type="button" data-admin-toggle>☰</button>
+      <div class="admin-heading"><span>{% block eyebrow %}مرکز کنترل{% endblock %}</span><h1>{% block heading %}داشبورد{% endblock %}</h1></div>
+      <div class="admin-top-actions">
+        <a class="admin-top-link" href="/" target="_blank">سایت</a>
+        <a class="admin-top-link" href="/account">پنل من</a>
+        <div class="admin-user"><span>{{ current_user.full_name[:1] }}</span><div><strong>{{ current_user.full_name }}</strong><small>{{ current_user.role }}</small></div></div>
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

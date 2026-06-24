@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تکنو‌شاپ | فروشگاه و خدمات فنی</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  
+</head>
+<body>
+
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="#">📞 044-3426-6122</a>
+      <a href="#">📧 -------</a>
+      <a href="#">🕐 شنبه تا پنج‌شنبه | ۸ تا ۱۷</a>
+    </div>
+    <div class="top-bar-links">
+      <a href="#">درباره ما</a>
+      <a href="#">تماس با ما</a>
+      <a href="#">راهنمای خرید</a>
+      <a href="#" onclick="openAdmin(); return false;">🔐 پنل ادمین</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo"><img src="image/logo.png" width="300px" height="100px" ="logo-icon"></div>
+        <!-- <div class="logo-text">پایافن<span> تکنوتریا </span></div> -->
+      </a>
+
+      <div class="search-bar">
+        <input type="text" placeholder="جستجو در محصولات، خدمات و مقالات..."/>
+        <button class="search-btn">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="openModal('login')">👤<span>ورود</span></button>
+        <button class="btn btn-primary" onclick="openModal('register')">📝<span>ثبت‌نام</span></button>
+        <a href="shop.html">
+          <button class="cart-btn">🛒<span class="cart-badge">3</span></button>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-link active">🏠 خانه</a>
+      <a href="#company" class="nav-link">🏢 درباره شرکت</a>
+      <a href="#services" class="nav-link">⚙️ خدمات</a>
+      <a href="#products" class="nav-link">📦 محصولات</a>
+      <a href="#news" class="nav-link">📰 اخبار</a>
+      <a href="#contact" class="nav-link">📞 تماس</a>
+      <a href="shop.html" class="nav-link shop-link">🛍️ فروشگاه آنلاین ←</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO BANNER ===== -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div class="hero-badge">🔥 جدیدترین تکنولوژی‌ها</div>
+        <h1 class="hero-title">
+          تجهیزات <span>صنعتی و فنی</span><br/>با کیفیت تضمین‌شده
+        </h1>
+        <p class="hero-desc">
+          عرضه تجهیزات تخصصی، ارائه خدمات مهندسی و فروش آنلاین محصولات فنی با بیش از ۱۵ سال تجربه
+        </p>
+        <div class="hero-actions">
+          <a href="shop.html"><button class="btn btn-accent" style="padding:12px 28px;font-size:15px">🛍️ ورود به فروشگاه</button></a>
+          <a href="#services"><button class="btn" style="background:rgba(255,255,255,.12);color:#fff;padding:12px 28px;font-size:15px">⚙️ خدمات ما</button></a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-side-banner">
+          <div class="banner-placeholder" style="height:100%">
+            <div class="icon">🖼️</div>
+            <div><strong>بنر سمت راست - بالا</strong><br/>پیشنهاد ویژه یا تبلیغ</div>
+          </div>
+        </div>
+        <div class="hero-side-banner">
+          <div class="banner-placeholder" style="height:100%">
+            <div class="icon">🖼️</div>
+            <div><strong>بنر سمت راست - پایین</strong><br/>آفر یا محصول ویژه</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots">
+    <div class="hero-dot active"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+    <div class="hero-dot"></div>
+  </div>
+</div>
+
+<!-- ===== QUICK CATEGORIES ===== -->
+<div class="quick-cats">
+  <div class="container">
+    <div class="quick-cats-grid">
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#EEF3FF">💡</div><span class="cat-label">روشنایی</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#FFF4EC">🔌</div><span class="cat-label">برق صنعتی</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#F0FDF4">🔧</div><span class="cat-label">ابزار دقیق</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#FFF1F2">🖥️</div><span class="cat-label">اتوماسیون</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#F5F3FF">📡</div><span class="cat-label">مخابرات</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#ECFDF5">🔋</div><span class="cat-label">منابع تغذیه</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#EFF6FF">🌡️</div><span class="cat-label">سنسور</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#FEFCE8">⚙️</div><span class="cat-label">موتور</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#FDF2F8">🛡️</div><span class="cat-label">ایمنی</span></a>
+      <a href="shop.html" class="cat-item"><div class="cat-icon" style="background:#F0F9FF">🔩</div><span class="cat-label">قطعات</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPANY SECTION ===== -->
+<section class="company-section" id="company">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">درباره شرکت ما</h2>
+      <a href="#contact" class="see-all">تماس با ما ←</a>
+    </div>
+    <div class="company-grid">
+      <div class="company-content">
+        <h2>پیشرو در ارائه <span>تجهیزات فنی</span> و خدمات صنعتی</h2>
+        <p>
+          شرکت تکنوشاپ با بیش از ۱۵ سال سابقه در صنعت، یکی از معتبرترین تأمین‌کنندگان تجهیزات فنی و صنعتی در کشور است. ما با تیمی متخصص و تجربه‌دیده، طیف گسترده‌ای از محصولات و خدمات مهندسی را ارائه می‌دهیم.
+        </p>
+        <p>
+          از مشاوره فنی تا نصب و راه‌اندازی، و از فروش قطعات تا خدمات پس از فروش — ما در کنار شما هستیم.
+        </p>
+        <div class="company-stats">
+          <div class="stat-card"><div class="stat-num">+15</div><div class="stat-label">سال تجربه</div></div>
+          <div class="stat-card"><div class="stat-num">+5000</div><div class="stat-label">مشتری راضی</div></div>
+          <div class="stat-card"><div class="stat-num">+500</div><div class="stat-label">محصول</div></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#services"><button class="btn btn-primary">خدمات ما</button></a>
+          <a href="#contact"><button class="btn btn-outline">درخواست مشاوره رایگان</button></a>
+        </div>
+      </div>
+      <div class="company-image-area">
+        <div class="banner-placeholder" style="height:100%;border-radius:20px;background:linear-gradient(135deg,#EEF3FF,#E0EAFF)">
+          <div class="icon" style="font-size:72px;opacity:.4">🏭</div>
+          <div style="color:#6B7280"><strong>تصویر شرکت / تیم / کارخانه</strong><br/>ابعاد پیشنهادی: ۶۴۰×۴۸۰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" style="background:var(--bg)"> 
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">خدمات تخصصی ما</h2>
+      <a href="#contact" class="see-all">درخواست خدمت ←</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon" style="background:#EEF3FF">🔧</div>
+        <h3>نصب و راه‌اندازی</h3>
+        <p>نصب حرفه‌ای تجهیزات صنعتی توسط تیم متخصص با گارانتی کامل</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#FFF4EC">🛠️</div>
+        <h3>تعمیر و نگهداری</h3>
+        <p>ارائه خدمات تعمیر و نگهداری پیشگیرانه و اضطراری برای تمام تجهیزات</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#F0FDF4">📊</div>
+        <h3>مشاوره مهندسی</h3>
+        <p>مشاوره تخصصی در انتخاب تجهیزات، طراحی سیستم و بهینه‌سازی فرآیند</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#FFF1F2">🎓</div>
+        <h3>آموزش فنی</h3>
+        <p>برگزاری دوره‌های آموزشی تخصصی برای اپراتورها و مهندسان</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#F5F3FF">📦</div>
+        <h3>تأمین قطعات</h3>
+        <p>تأمین سریع قطعات یدکی اصل از معتبرترین برندهای جهانی</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#ECFDF5">🌐</div>
+        <h3>پشتیبانی آنلاین</h3>
+        <p>پشتیبانی ۲۴ ساعته از طریق تیکت، چت و تماس تلفنی</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">پرفروش‌ترین محصولات</h2>
+      <a href="shop.html" class="see-all">مشاهده همه ←</a>
+    </div>
+    <div class="products-row">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          🖥️
+          <div class="product-badge-sale">۲۰٪ تخفیف</div>
+          <div class="product-wish">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Siemens</div>
+          <div class="product-name">PLC S7-1200 زیمنس</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(۱۲۸)</span></div>
+          <div class="product-price-area">
+            <div>
+              <div class="product-price">۱۲,۵۰۰,۰۰۰ ت</div>
+              <div class="product-price-old">۱۵,۶۰۰,۰۰۰ ت</div>
+            </div>
+            <span class="product-discount">۲۰٪</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart()">🛒 افزودن به سبد</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          ⚡
+          <div class="product-badge-new">جدید</div>
+          <div class="product-wish">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">ABB</div>
+          <div class="product-name">اینورتر ACS580 سه فاز ۱۵kW</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(۸۴)</span></div>
+          <div class="product-price-area">
+            <div><div class="product-price">۸,۹۰۰,۰۰۰ ت</div></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart()">🛒 افزودن به سبد</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          🌡️
+          <div class="product-wish">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Omron</div>
+          <div class="product-name">ترموکوپل E5CC امرن</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(۲۰۱)</span></div>
+          <div class="product-price-area">
+            <div>
+              <div class="product-price">۱,۸۵۰,۰۰۰ ت</div>
+              <div class="product-price-old">۲,۱۰۰,۰۰۰ ت</div>
+            </div>
+            <span class="product-discount">۱۲٪</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart()">🛒 افزودن به سبد</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          🔋
+          <div class="product-badge-sale">۱۵٪ تخفیف</div>
+          <div class="product-wish">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Schneider</div>
+          <div class="product-name">UPS اشنایدر Smart-UPS 1500VA</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(۵۶)</span></div>
+          <div class="product-price-area">
+            <div>
+              <div class="product-price">۶,۲۰۰,۰۰۰ ت</div>
+              <div class="product-price-old">۷,۳۰۰,۰۰۰ ت</div>
+            </div>
+            <span class="product-discount">۱۵٪</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart()">🛒 افزودن به سبد</button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-img">
+          📡
+          <div class="product-wish">🤍</div>
+        </div>
+        <div class="product-info">
+          <div class="product-brand">Moxa</div>
+          <div class="product-name">سوئیچ صنعتی EDS-208A موکسا</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(۴۳)</span></div>
+          <div class="product-price-area">
+            <div><div class="product-price">۳,۴۵۰,۰۰۰ ت</div></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart()">🛒 افزودن به سبد</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:32px">
+      <a href="shop.html"><button class="btn btn-primary" style="padding:13px 40px;font-size:15px">مشاهده همه محصولات در فروشگاه 🛍️</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BANNER STRIP ===== -->
+<div class="banner-strip">
+  <div class="container">
+    <div class="banners-3col">
+      <div class="mini-banner">
+        <div class="banner-placeholder" style="height:100%;border-radius:12px;background:#EEF3FF;border:2px dashed #93C5FD">
+          <div class="icon" style="color:#3B82F6">🖼️</div>
+          <div style="color:#3B82F6"><strong>بنر میانی - ۱</strong><br/>۳۶۰×۱۵۰</div>
+        </div>
+      </div>
+      <div class="mini-banner">
+        <div class="banner-placeholder" style="height:100%;border-radius:12px;background:#FFF4EC;border:2px dashed #FDB57D">
+          <div class="icon" style="color:#F97316">🖼️</div>
+          <div style="color:#F97316"><strong>بنر میانی - ۲</strong><br/>۳۶۰×۱۵۰</div>
+        </div>
+      </div>
+      <div class="mini-banner">
+        <div class="banner-placeholder" style="height:100%;border-radius:12px;background:#F0FDF4;border:2px dashed #86EFAC">
+          <div class="icon" style="color:#22C55E">🖼️</div>
+          <div style="color:#22C55E"><strong>بنر میانی - ۳</strong><br/>۳۶۰×۱۵۰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRUST STRIP ===== -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <span class="trust-icon">🚚</span>
+        <div class="trust-text"><h4>ارسال سریع</h4><p>تحویل درب منزل در سراسر کشور</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🛡️</span>
+        <div class="trust-text"><h4>گارانتی اصالت</h4><p>تضمین اصل بودن تمام محصولات</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🔄</span>
+        <div class="trust-text"><h4>بازگشت ۷ روزه</h4><p>امکان مرجوعی بدون قید و شرط</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">📞</span>
+        <div class="trust-text"><h4>پشتیبانی ۲۴/۷</h4><p>تیم پشتیبانی همیشه آماده</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NEWS ===== -->
+<section id="news">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">آخرین اخبار و مقالات</h2>
+      <a href="#" class="see-all">همه مقالات ←</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img">🏭</div>
+        <div class="news-body">
+          <span class="news-tag">اتوماسیون</span>
+          <h3 class="news-title">آینده اتوماسیون صنعتی در ایران: فرصت‌ها و چالش‌ها</h3>
+          <p class="news-excerpt">بررسی روند رشد صنعت اتوماسیون در کشور و فرصت‌های پیش رو برای شرکت‌های فنی...</p>
+          <div class="news-meta"><span>📅 ۱۴۰۳/۱۰/۱۵</span><span>⏱ ۵ دقیقه مطالعه</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">⚡</div>
+        <div class="news-body">
+          <span class="news-tag">برق صنعتی</span>
+          <h3 class="news-title">راهنمای انتخاب اینورتر مناسب برای موتورهای صنعتی</h3>
+          <p class="news-excerpt">نکات کلیدی که باید در هنگام خرید اینورتر برای کاربردهای مختلف در نظر بگیرید...</p>
+          <div class="news-meta"><span>📅 ۱۴۰۳/۱۰/۰۸</span><span>⏱ ۸ دقیقه مطالعه</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🤖</div>
+        <div class="news-body">
+          <span class="news-tag">هوش مصنوعی</span>
+          <h3 class="news-title">نقش AI در تشخیص خرابی تجهیزات صنعتی</h3>
+          <p class="news-excerpt">چگونه هوش مصنوعی می‌تواند هزینه‌های نگهداری را به طرز چشمگیری کاهش دهد...</p>
+          <div class="news-meta"><span>📅 ۱۴۰۳/۰۹/۲۸</span><span>⏱ ۶ دقیقه مطالعه</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">تکنو<span>شاپ</span></div>
+        <p class="footer-desc">پیشرو در ارائه تجهیزات فنی، خدمات مهندسی و فروش آنلاین محصولات صنعتی با بیش از ۱۵ سال تجربه در بازار ایران.</p>
+        <div class="footer-social">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📷</div>
+          <div class="social-btn">💬</div>
+          <div class="social-btn">▶️</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="#company">درباره شرکت</a></li>
+          <li><a href="#services">خدمات ما</a></li>
+          <li><a href="shop.html">فروشگاه</a></li>
+          <li><a href="#news">اخبار</a></li>
+          <li><a href="#contact">تماس با ما</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>خدمات مشتریان</h4>
+        <ul>
+          <li><a href="#">راهنمای خرید</a></li>
+          <li><a href="#">پیگیری سفارش</a></li>
+          <li><a href="#">قوانین بازگشت</a></li>
+          <li><a href="#">گارانتی محصولات</a></li>
+          <li><a href="#">سؤالات متداول</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>خبرنامه</h4>
+        <div class="footer-newsletter">
+          <p>برای دریافت آخرین اخبار، تخفیف‌ها و مقالات فنی ایمیل خود را وارد کنید.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="ایمیل شما..."/>
+            <button>ثبت</button>
+          </div>
+          <p style="font-size:12px;color:#475569">📍 چالدران, خیابان علامه جعفری خیابان مصلی شرکت پایافن<br/>📞 044-3426-6122</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 1405 تمامی حقوق برای شرکت تکنوشاپ محفوظ است.</p>
+      <h1>ساخته شده توسط سبحان جمالی</h1>
+      <div class="footer-namads">
+        <div class="namad" title="نماد اعتماد الکترونیکی">🔒</div>
+        <div class="namad" title="اتحادیه کسب‌وکارهای مجازی">🏛️</div>
+        <div class="namad" title="درگاه پرداخت معتبر">💳</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay" id="auth-modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="tab-login" onclick="switchTab('login')">ورود به حساب</div>
+      <div class="modal-tab" id="tab-register" onclick="switchTab('register')">ثبت‌نام</div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="form-login">
+      <div class="form-group">
+        <label>شماره موبایل یا ایمیل</label>
+        <input type="text" placeholder="مثال: 09123456789"/>
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" placeholder="رمز عبور خود را وارد کنید"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:13px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:400">
+          <input type="checkbox" style="width:auto"/> مرا به خاطر بسپار
+        </label>
+        <a href="#" style="color:var(--primary);text-decoration:none">فراموشی رمز؟</a>
+      </div>
+      <button class="form-submit" onclick="showToast('✅ ورود موفقیت‌آمیز!', 'success'); closeModal()">ورود به حساب کاربری</button>
+      <div class="form-divider">یا ورود با</div>
+      <div class="social-login">
+        <button class="social-login-btn">📧 گوگل</button>
+        <button class="social-login-btn">☎️ OTP</button>
+      </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="form-register" style="display:none">
+      <div class="form-group">
+        <label>نام و نام خانوادگی</label>
+        <input type="text" placeholder="نام کامل خود را وارد کنید"/>
+      </div>
+      <div class="form-group">
+        <label>شماره موبایل</label>
+        <input type="tel" placeholder="09XXXXXXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>ایمیل</label>
+        <input type="email" placeholder="example@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" placeholder="حداقل ۸ کاراکتر"/>
+      </div>
+      <button class="form-submit" onclick="showToast('🎉 ثبت‌نام با موفقیت انجام شد!', 'success'); closeModal()">ایجاد حساب کاربری</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="admin-panel">
+  <div class="admin-sidebar">
+    <div class="admin-logo">
+      <h2>⚡ پنل ادمین</h2>
+      <p>تکنوشاپ</p>
+    </div>
+    <div class="admin-nav-item active" onclick="adminNav(this,'dashboard')"><span class="icon">📊</span> داشبورد</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'products')"><span class="icon">📦</span> محصولات</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'orders')"><span class="icon">🛒</span> سفارشات</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'users')"><span class="icon">👥</span> کاربران</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'services')"><span class="icon">⚙️</span> خدمات</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'banners')"><span class="icon">🖼️</span> بنرها</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'reports')"><span class="icon">📈</span> گزارش‌ها</div>
+    <div class="admin-nav-item" onclick="adminNav(this,'settings')"><span class="icon">🔧</span> تنظیمات</div>
+  </div>
+
+  <div class="admin-main" id="admin-content">
+    <div class="admin-header">
+      <h1 id="admin-title">📊 داشبورد</h1>
+      <button class="admin-close" onclick="closeAdmin()">✕ بازگشت به سایت</button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <div class="label">فروش امروز</div>
+        <div class="value">۴۵,۲۰۰,۰۰۰</div>
+        <div class="change up">↑ ۱۲٪ نسبت به دیروز</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">سفارشات جدید</div>
+        <div class="value">۲۸</div>
+        <div class="change up">↑ ۵ سفارش</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">کاربران فعال</div>
+        <div class="value">۱,۲۴۳</div>
+        <div class="change up">↑ ۳٪</div>
+      </div>
+      <div class="admin-stat">
+        <div class="label">محصولات موجود</div>
+        <div class="value">۱,۱۸۷</div>
+        <div class="change down">↓ ۱۴ ناموجود</div>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <div class="admin-table-head">
+        <h3>آخرین سفارشات</h3>
+        <button class="btn btn-primary" style="font-size:13px;padding:8px 16px" onclick="showToast('✅ در حال دانلود گزارش...', 'success')">📥 دانلود گزارش</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>شناسه</th>
+            <th>مشتری</th>
+            <th>محصول</th>
+            <th>مبلغ</th>
+            <th>وضعیت</th>
+            <th>تاریخ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#۱۰۰۴۵</td><td>علی احمدی</td><td>PLC S7-1200</td><td>۱۲,۵۰۰,۰۰۰</td>
+            <td><span class="status-badge status-active">تحویل داده شد</span></td><td>۱۴۰۳/۱۰/۱۵</td>
+          </tr>
+          <tr>
+            <td>#۱۰۰۴۴</td><td>مریم رضایی</td><td>اینورتر ABB</td><td>۸,۹۰۰,۰۰۰</td>
+            <td><span class="status-badge status-pending">در حال پردازش</span></td><td>۱۴۰۳/۱۰/۱۴</td>
+          </tr>
+          <tr>
+            <td>#۱۰۰۴۳</td><td>حسن کریمی</td><td>UPS اشنایدر</td><td>۶,۲۰۰,۰۰۰</td>
+            <td><span class="status-badge status-active">تحویل داده شد</span></td><td>۱۴۰۳/۱۰/۱۳</td>
+          </tr>
+          <tr>
+            <td>#۱۰۰۴۲</td><td>سارا محمدی</td><td>ترموکوپل امرن</td><td>۱,۸۵۰,۰۰۰</td>
+            <td><span class="status-badge status-inactive">لغو شده</span></td><td>۱۴۰۳/۱۰/۱۲</td>
+          </tr>
+          <tr>
+            <td>#۱۰۰۴۱</td><td>رضا نوری</td><td>سوئیچ موکسا</td><td>۳,۴۵۰,۰۰۰</td>
+            <td><span class="status-badge status-pending">در صف ارسال</span></td><td>۱۴۰۳/۱۰/۱۱</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Toast container -->
+<div class="toast-container" id="toasts"></div>
+
+<script>
+  // Auth modal
+  function openModal(tab) {
+    document.getElementById('auth-modal').classList.add('open');
+    switchTab(tab || 'login');
+  }
+  function closeModal() {
+    document.getElementById('auth-modal').classList.remove('open');
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('auth-modal')) closeModal();
+  }
+  function switchTab(tab) {
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+    document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+  }
+
+  // Admin panel
+  function openAdmin() { document.getElementById('admin-panel').classList.add('open'); }
+  function closeAdmin() { document.getElementById('admin-panel').classList.remove('open'); }
+  function adminNav(el, section) {
+    document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    const titles = {
+      dashboard: '📊 داشبورد', products: '📦 مدیریت محصولات',
+      orders: '🛒 مدیریت سفارشات', users: '👥 مدیریت کاربران',
+      services: '⚙️ خدمات', banners: '🖼️ مدیریت بنرها',
+      reports: '📈 گزارش‌ها', settings: '🔧 تنظیمات'
+    };
+    document.getElementById('admin-title').textContent = titles[section] || section;
+  }
+
+  // Cart
+  function addToCart() {
+    showToast('✅ محصول به سبد خرید اضافه شد', 'success');
+  }
+
+  // Toast
+  function showToast(msg, type = '') {
+    const c = document.getElementById('toasts');
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  // Scroll top
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+  });
+
+  // Hero dots
+  const dots = document.querySelectorAll('.hero-dot');
+  let curr = 0;
+  setInterval(() => {
+    dots[curr].classList.remove('active');
+    curr = (curr + 1) % dots.length;
+    dots[curr].classList.add('active');
+  }, 3000);
+</script>
+</body>
+</html>

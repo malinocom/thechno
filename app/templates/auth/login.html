@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}ورود{% endblock %}
+{% block content %}
+<section class="auth-page modern-section">
+  <form class="auth-card unified-card" method="post" action="/auth/login">
+    <span class="section-kicker">حساب کاربری</span><h1>ورود به حساب</h1><p>برای خرید، مدیریت سبد و مشاهده سفارش‌ها وارد شوید.</p>
+    {% if request.query_params.get('error') %}<div class="alert alert-danger">ایمیل یا رمز عبور اشتباه است.</div>{% endif %}
+    <input class="form-control" name="email" type="email" placeholder="ایمیل" required>
+    <input class="form-control" name="password" type="password" placeholder="رمز عبور" required>
+    <button class="btn btn-primary btn-full">ورود</button>
+    <a class="auth-link" href="/register">حساب ندارید؟ ثبت‌نام کنید</a>
+  </form>
+</section>
+{% endblock %}

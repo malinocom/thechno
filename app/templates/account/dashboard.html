@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}پنل کاربری | پایافن تکنوتریا{% endblock %}
+{% block content %}
+<section class="account-hero section-soft">
+  <div class="container account-hero__grid">
+    <div>
+      <span class="section-kicker">حساب کاربری</span>
+      <h1>سلام {{ current_user.full_name }}، به پنل خودت خوش آمدی</h1>
+      <p>اینجا می‌توانی مشخصات حساب، سفارش‌ها، سبد خرید و مسیرهای پیگیری خرید را مدیریت کنی.</p>
+      <div class="account-quick-actions">
+        <a class="btn btn-primary" href="/shop">ادامه خرید</a>
+        <a class="btn btn-ghost" href="/account/orders">مشاهده سفارش‌ها</a>
+        {% if current_user.is_admin %}<a class="btn btn-dark" href="/admin">ورود به پنل مدیریت</a>{% endif %}
+      </div>
+    </div>
+    <div class="account-summary-card">
+      <div class="account-avatar-xl">{{ current_user.full_name[:1] }}</div>
+      <strong>{{ current_user.full_name }}</strong>
+      <span>{{ current_user.email }}</span>
+      <small>عضویت از {{ current_user.created_at.strftime('%Y/%m/%d') if current_user.created_at else '-' }}</small>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container account-grid">
+    <aside class="account-sidebar">
+      <a class="active" href="/account">نمای کلی</a>
+      <a href="/account/orders">سفارش‌های من</a>
+      <a href="/cart">سبد خرید</a>
+      <a href="/shop">فروشگاه</a>
+      {% if current_user.is_admin %}<a href="/admin">پنل مدیریت</a>{% endif %}
+      <form method="post" action="/auth/logout"><button type="submit">خروج از حساب</button></form>
+    </aside>
+
+    <div class="account-content">
+      <div class="account-stats">
+        <div class="account-stat"><span>سفارش‌ها</span><strong>{{ total_orders }}</strong><small>ثبت‌شده در حساب شما</small></div>
+        <div class="account-stat"><span>سبد خرید</span><strong>{{ cart_count }}</strong><small>کالا در انتظار خرید</small></div>
+        <div class="account-stat"><span>آخرین وضعیت</span><strong>{{ last_order.status if last_order else 'بدون سفارش' }}</strong><small>{% if last_order %}{{ last_order.order_number }}{% else %}هنوز خریدی ثبت نشده{% endif %}</small></div>
+      </div>
+
+      <div class="account-panels">
+        <div class="account-card">
+          <div class="account-card__head"><h2>مشخصات حساب</h2><span>قابل ویرایش</span></div>
+          {% if request.query_params.get('updated') %}<div class="form-success">مشخصات شما ذخیره شد.</div>{% endif %}
+          {% if request.query_params.get('phone_error') %}<div class="form-error">این شماره تماس قبلاً برای حساب دیگری ثبت شده است.</div>{% endif %}
+          <form class="account-form" action="/account/profile" method="post">
+            <label>نام و نام خانوادگی<input name="full_name" value="{{ current_user.full_name }}" required></label>
+            <label>شماره تماس<input name="phone" value="{{ current_user.phone or '' }}" placeholder="مثلاً 0912..." ></label>
+            <label>ایمیل<input value="{{ current_user.email }}" disabled></label>
+            <button class="btn btn-primary" type="submit">ذخیره تغییرات</button>
+          </form>
+        </div>
+
+        <div class="account-card">
+          <div class="account-card__head"><h2>آخرین سفارش‌ها</h2><a href="/account/orders">همه سفارش‌ها</a></div>
+          {% if recent_orders %}
+            <div class="mini-order-list">
+              {% for order in recent_orders %}
+              <a href="/account/orders/{{ order.id }}" class="mini-order">
+                <div><strong>{{ order.order_number }}</strong><span>{{ order.created_at.strftime('%Y/%m/%d') if order.created_at else '-' }}</span></div>
+                <b>{{ "{:,.0f}".format(order.total) }} تومان</b>
+                <em class="order-status {{ order.status }}">{{ order.status }}</em>
+              </a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty-state">هنوز سفارشی ثبت نکرده‌ای. از فروشگاه شروع کن.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

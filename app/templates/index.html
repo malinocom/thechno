@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}پایافن تکنوتریا | تجهیزات صنعتی و خدمات فنی{% endblock %}
+{% block content %}
+<section class="hero-modern">
+  <div class="container hero-layout">
+    <div class="hero-copy reveal-up">
+      <div class="eyebrow"><span></span> تأمین تجهیزات صنعتی و خدمات مهندسی</div>
+      <h1>{{ banners[0].title if banners else 'تجهیزات صنعتی، اتوماسیون و ابزار دقیق با پشتیبانی تخصصی' }}</h1>
+      <p>{{ banners[0].subtitle if banners else 'از انتخاب محصول تا تأمین، نصب و راه‌اندازی در کنار پروژه‌های صنعتی شما هستیم.' }}</p>
+      <div class="hero-actions"><a href="/shop" class="btn btn-accent btn-lg">مشاهده فروشگاه</a><a href="#contact" class="btn btn-glass btn-lg">درخواست مشاوره</a></div>
+      <div class="hero-metrics"><div><strong>+{{ stats.products }}</strong><span>محصول فعال</span></div><div><strong>+{{ stats.customers }}</strong><span>مشتری ثبت‌شده</span></div><div><strong>+{{ stats.orders }}</strong><span>سفارش ثبت‌شده</span></div></div>
+    </div>
+    <div class="hero-visual reveal-up">
+      <div class="industry-card">
+        <div class="industry-card__top"><span></span><span></span><span></span></div>
+        <div class="industry-main-icon">⚙️</div>
+        <h3>Industrial Supply Center</h3><p>برق صنعتی، اتوماسیون، سنسور، ابزار دقیق و تجهیزات کنترلی</p>
+        <div class="industry-grid"><div><b>اصالت کالا</b><span>برندهای معتبر</span></div><div><b>مشاوره فنی</b><span>قبل از خرید</span></div><div><b>ارسال سریع</b><span>بر اساس موجودی</span></div><div><b>پشتیبانی</b><span>بعد از فروش</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if categories %}<section class="modern-section compact"><div class="container"><div class="section-title-row"><div><span class="section-kicker">دسته‌بندی‌ها</span><h2>مسیر سریع انتخاب محصول</h2></div><a href="/shop" class="link-more">همه محصولات</a></div><div class="category-scroller">{% for cat in categories %}<a href="/shop?category={{ cat.slug }}" class="category-pill"><span>{{ cat.icon or '📦' }}</span><b>{{ cat.name }}</b></a>{% endfor %}</div></div></section>{% endif %}
+
+<section class="home-card-showcase modern-section compact">
+  <div class="container">
+    <div class="home-card-grid">
+      <article class="home-smart-card primary-card">
+        <div class="card-orb">⚡</div>
+        <span>تنوع قطعات و خدمات</span>
+        <h3>انتخاب بر اساس نیاز و بودجه با بهترین کیفیت</h3>
+        <p>شما میتوانید از قسمت ارسال پیام سوالات خود را در مورد فروشگاه و خدمات ارائه شده بپرسید.</p>
+      </article>
+      <article class="home-smart-card">
+        <div class="card-orb">🧩</div>
+        <span>انتخاب فنی</span>
+        <h3>مشاوره محصول متناسب با پروژه</h3>
+        <p>مشخصات فنی، برند، ظرفیت و کاربرد محصول قبل از خرید قابل بررسی است.</p>
+      </article>
+      <article class="home-smart-card">
+        <div class="card-orb">🚚</div>
+        <span>تأمین و ارسال</span>
+        <h3>هماهنگی تأمین کالا برای پروژه‌های صنعتی</h3>
+        <p>پس از ثبت سفارش، هماهنگی ارسال و وضعیت سفارش از پنل کاربر قابل پیگیری است.</p>
+      </article>
+      <article class="home-smart-card dark-card">
+        <div class="card-orb">🛠️</div>
+        <span>خدمات پس از فروش</span>
+        <h3>پشتیبانی فنی بعد از خرید و اجرا</h3>
+        <p>تیم فنی برای راهنمایی نصب، راه‌اندازی و انتخاب قطعات مکمل همراه شماست.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="company-modern modern-section" id="company">
+  <div class="container split-layout">
+    <div class="media-panel"><div class="media-card glass-card"><span>🏭</span><strong>تأمین صنعتی</strong><small>انتخاب، خرید و پشتیبانی تجهیزات</small></div><div class="media-card light-card"><span>🧰</span><strong>خدمات مهندسی</strong><small>مشاوره، نصب و راه‌اندازی</small></div></div>
+    <div class="section-copy"><span class="section-kicker">درباره شرکت</span><h2>تأمین‌کننده تخصصی تجهیزات برق، کنترل و اتوماسیون صنعتی</h2><p>تمرکز ما روی ارائه محصول مناسب برای نیاز واقعی پروژه است؛ از بررسی مشخصات فنی و انتخاب برند تا تأمین کالا، هماهنگی ارسال، نصب، راه‌اندازی و پشتیبانی پس از فروش.</p><div class="feature-list"><span>مشاوره پیش از خرید</span><span>بررسی فنی محصول</span><span>پشتیبانی پروژه‌ای</span><span>تأمین قطعات و تجهیزات</span></div><div class="hero-actions"><a href="/shop" class="btn btn-primary">مشاهده محصولات</a><a href="#collaboration" class="btn btn-outline">همکاری با شرکت</a></div></div>
+  </div>
+</section>
+
+{% if services %}<section id="services" class="modern-section soft-bg"><div class="container"><div class="section-title-row"><div><span class="section-kicker">خدمات تخصصی</span><h2>خدمات فنی و مهندسی</h2></div><a href="#contact" class="link-more">درخواست خدمت</a></div><div class="services-grid">{% for service in services %}<article class="service-card unified-card"><div class="service-icon">{{ service.icon or '⚙️' }}</div><h3>{{ service.title }}</h3><p>{{ service.description }}</p></article>{% endfor %}</div></div></section>{% endif %}
+
+{% if featured_products %}<section class="modern-section" id="products"><div class="container"><div class="section-title-row"><div><span class="section-kicker">محصولات منتخب</span><h2>پیشنهادهای فروشگاه</h2></div><a href="/shop" class="link-more">مشاهده همه</a></div><div class="products-row">{% for product in featured_products %}{% include "partials/product_card.html" %}{% endfor %}</div></div></section>{% endif %}
+
+{% if members %}<section id="team" class="modern-section soft-bg"><div class="container"><div class="section-title-row"><div><span class="section-kicker">اعضای شرکت</span><h2>تیم اجرایی و فنی</h2></div></div><div class="team-grid">{% for member in members %}<article class="team-card unified-card"><div class="team-photo">{% if member.image_url %}<img src="{{ member.image_url }}" alt="{{ member.full_name }}">{% else %}<span>{{ member.full_name[:1] }}</span>{% endif %}</div><div><h3>{{ member.full_name }}</h3><strong>{{ member.position or 'عضو تیم' }}</strong><p>{{ member.bio or 'همراه تیم فنی و اجرایی شرکت' }}</p>{% if member.email or member.phone %}<div class="team-links">{% if member.phone %}<a href="tel:{{ member.phone }}">تماس</a>{% endif %}{% if member.email %}<a href="mailto:{{ member.email }}">ایمیل</a>{% endif %}</div>{% endif %}</div></article>{% endfor %}</div></div></section>{% endif %}
+
+{% if portfolios %}<section id="portfolio" class="modern-section"><div class="container"><div class="section-title-row"><div><span class="section-kicker">پروژه‌ها</span><h2>نمونه پروژه‌های اجراشده</h2></div></div><div class="portfolio-grid">{% for item in portfolios %}<article class="portfolio-card unified-card"><div class="portfolio-media">{% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.title }}">{% else %}<span>📁</span>{% endif %}</div><div><span>{{ item.industry or 'صنعت' }}</span><h3>{{ item.title }}</h3><p>{{ item.description }}</p><small>{{ item.client_name or 'مشتری سازمانی' }}</small></div></article>{% endfor %}</div></div></section>{% endif %}
+
+<section id="collaboration" class="modern-section collaboration-section soft-bg">
+  <div class="container collaboration-layout">
+    <div class="section-copy"><span class="section-kicker">همکاری با ما</span><h2>دعوت به همکاری در حوزه فروش، اجرا و خدمات فنی</h2><p>اگر در زمینه فروش تجهیزات صنعتی، اجرای پروژه، نصب و راه‌اندازی، تولید محتوا، پشتیبانی یا تأمین کالا فعالیت دارید، فرم زیر را تکمیل کنید تا تیم شرکت با شما تماس بگیرد.</p><div class="feature-list"><span>فروش و نمایندگی</span><span>تأمین کالا</span><span>نصب و اجرا</span><span>پشتیبانی فنی</span></div></div>
+    <form class="collaboration-form unified-card" method="post" action="/collaboration" enctype="multipart/form-data">
+      {% if request.query_params.get('collab_sent') %}<div class="alert alert-success">درخواست همکاری شما ثبت شد.</div>{% endif %}
+      <div class="form-grid"><input class="form-control" name="full_name" placeholder="نام و نام خانوادگی" required><input class="form-control" name="phone" placeholder="شماره تماس" required><input class="form-control" name="email" type="email" placeholder="ایمیل"><input class="form-control" name="city" placeholder="شهر / استان"><select class="form-control" name="cooperation_field" required><option value="">حوزه همکاری</option><option>فروش و بازاریابی</option><option>تأمین تجهیزات</option><option>نصب و راه‌اندازی</option><option>تعمیرات و پشتیبانی</option><option>تولید محتوا و تبلیغات</option><option>سایر موارد</option></select><input class="form-control" name="experience_years" placeholder="سابقه فعالیت"></div>
+      <input class="form-control" name="portfolio_url" placeholder="لینک نمونه‌کار یا وب‌سایت، اختیاری"><label class="file-upload-card"><span>آپلود رزومه</span><small>PDF، DOC یا DOCX تا ۵ مگابایت</small><input type="file" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><textarea class="form-control" name="message" rows="4" placeholder="توضیحات تکمیلی"></textarea><button class="btn btn-primary btn-full">ثبت درخواست همکاری</button>
+    </form>
+  </div>
+</section>
+
+{% if posts %}<section id="news" class="modern-section"><div class="container"><div class="section-title-row"><div><span class="section-kicker">مقالات</span><h2>راهنماها و اخبار فنی</h2></div></div><div class="news-grid">{% for post in posts %}<article class="news-card unified-card">{% if post.image_url %}<img src="{{ post.image_url }}" alt="{{ post.title }}">{% endif %}<span>{{ post.published_at.strftime('%Y/%m/%d') if post.published_at else '' }}</span><h3>{{ post.title }}</h3><p>{{ post.summary }}</p></article>{% endfor %}</div></div></section>{% endif %}
+
+<section id="contact" class="modern-section contact-section"><div class="container contact-grid"><div><span class="section-kicker">تماس با ما</span><h2>برای استعلام قیمت و مشاوره فنی پیام بگذارید</h2><p>درخواست شما بررسی می‌شود و بر اساس نوع محصول یا خدمت، مناسب‌ترین مسیر پاسخ‌گویی انتخاب خواهد شد.</p><div class="contact-cards"><div>📞 044-3426-6122</div><div>📧 info@technoshop.ir</div><div>🕐 شنبه تا پنج‌شنبه، ۸ تا ۱۷</div></div></div><form class="contact-form unified-card" method="post" action="/contact"><input class="form-control" name="full_name" placeholder="نام و نام خانوادگی" required><div class="form-grid"><input class="form-control" name="phone" placeholder="شماره تماس"><input class="form-control" name="email" type="email" placeholder="ایمیل"></div><input class="form-control" name="subject" placeholder="موضوع"><textarea class="form-control" name="message" rows="5" placeholder="متن پیام" required></textarea><button class="btn btn-primary btn-full">ارسال پیام</button></form></div></section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'ویرایش' if item else 'افزودن' }} محصول{% endblock %}
+{% block heading %}{{ 'ویرایش محصول' if item else 'افزودن محصول' }}{% endblock %}
+{% block content %}
+<form class="admin-card admin-form" method="post" enctype="multipart/form-data" action="{{ '/admin/products/' ~ item.id if item else '/admin/products' }}">
+  <div class="card-head"><div><span class="admin-kicker">فرم محصول</span><h2>اطلاعات اصلی محصول</h2></div><a class="admin-btn secondary" href="/admin/products">بازگشت</a></div>
+  <div class="admin-form-grid"><label>نام محصول<input class="admin-input" name="name" value="{{ item.name if item else '' }}" required></label><label>SKU<input class="admin-input" name="sku" value="{{ item.sku if item else '' }}"></label><label>دسته‌بندی<select class="admin-select" name="category_id"><option value="">بدون دسته</option>{% for c in categories %}<option value="{{ c.id }}" {% if item and item.category_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label><label>برند<select class="admin-select" name="brand_id"><option value="">بدون برند</option>{% for b in brands %}<option value="{{ b.id }}" {% if item and item.brand_id==b.id %}selected{% endif %}>{{ b.name }}</option>{% endfor %}</select></label><label>قیمت<input class="admin-input" name="price" value="{{ item.price if item else 0 }}"></label><label>قیمت قبل<input class="admin-input" name="old_price" value="{{ item.old_price if item and item.old_price else '' }}"></label><label>درصد تخفیف<input class="admin-input" type="number" name="discount_percent" value="{{ item.discount_percent if item else 0 }}"></label><label>موجودی<input class="admin-input" type="number" name="stock" value="{{ item.stock if item else 0 }}"></label></div>
+  <label>توضیح کوتاه<input class="admin-input" name="short_description" value="{{ item.short_description if item else '' }}"></label>
+  <label>توضیحات کامل<textarea class="admin-textarea" name="description">{{ item.description if item else '' }}</textarea></label>
+  <label>مشخصات کوتاه<textarea class="admin-textarea" name="specs">{{ item.specs.get('توضیحات') if item and item.specs else '' }}</textarea></label>
+  <label>تصویر محصول<input class="admin-input file" type="file" name="image" accept="image/*"></label>
+  <div class="checkbox-grid"><label><input type="checkbox" name="is_active" {% if not item or item.is_active %}checked{% endif %}> فعال</label><label><input type="checkbox" name="is_featured" {% if item and item.is_featured %}checked{% endif %}> ویژه</label><label><input type="checkbox" name="is_new" {% if item and item.is_new %}checked{% endif %}> جدید</label><label><input type="checkbox" name="is_flash" {% if item and item.is_flash %}checked{% endif %}> فروش ویژه</label></div>
+  <div class="admin-actions"><button class="admin-btn">ذخیره محصول</button><a class="admin-btn secondary" href="/admin/products">انصراف</a></div>
+</form>
+{% endblock %}

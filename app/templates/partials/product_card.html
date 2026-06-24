@@ -1,0 +1,31 @@
+<article class="product-card unified-card">
+  <a href="/product/{{ product.slug }}" class="product-link">
+    <div class="product-img">
+      {% if product.image_url and product.image_url.startswith('emoji:') %}
+        <span class="emoji-img">{{ product.image_url[6:] }}</span>
+      {% elif product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+      {% else %}
+        <span class="emoji-img">📦</span>
+      {% endif %}
+      <div class="product-flags">
+        {% if product.discount_percent %}<span class="flag danger">{{ product.discount_percent }}٪ تخفیف</span>{% endif %}
+        {% if product.is_new %}<span class="flag primary">جدید</span>{% endif %}
+        {% if product.is_flash %}<span class="flag accent">فروش ویژه</span>{% endif %}
+      </div>
+    </div>
+    <div class="product-info">
+      <div class="product-meta"><span>{{ product.brand.name if product.brand else 'TechnoShop' }}</span><span>{{ product.category.name if product.category else 'عمومی' }}</span></div>
+      <h3 class="product-name">{{ product.name }}</h3>
+      <div class="product-rating"><span class="stars">★★★★★</span><small>({{ product.rating_count }})</small></div>
+      <div class="product-price-area">
+        <div><strong class="product-price">{{ product.final_price|money }}</strong>{% if product.old_price %}<small class="product-price-old">{{ product.old_price|money }}</small>{% endif %}</div>
+        {% if product.stock > 0 %}<span class="stock-badge in">{{ product.stock }} عدد موجود</span>{% else %}<span class="stock-badge out">ناموجود</span>{% endif %}
+      </div>
+    </div>
+  </a>
+  <form class="product-action" method="post" action="/cart/add/{{ product.id }}">
+    <input type="hidden" name="quantity" value="1"><input type="hidden" name="next_url" value="{{ request.url.path }}">
+    <button class="add-to-cart-btn" {% if product.stock <= 0 %}disabled{% endif %}>افزودن به سبد <span>🛒</span></button>
+  </form>
+</article>
